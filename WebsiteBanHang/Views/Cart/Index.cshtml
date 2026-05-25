@@ -1,0 +1,273 @@
+﻿@using WebsiteLaptopphukien.Library
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+@Html.Partial("_Nofit")
+
+<style>
+    .cart-wrap {
+        background: #f5f5f5;
+        min-height: 500px;
+        padding: 20px 0 40px;
+    }
+
+    .cart-box {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.06);
+        margin-bottom: 16px;
+    }
+
+    .cart-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        font-weight: 700;
+        font-size: 15px;
+        color: #333;
+    }
+
+        .cart-header i {
+            color: #e53935;
+            margin-right: 8px;
+        }
+
+    .cart-col-title {
+        padding: 10px 20px;
+        background: #fafafa;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 13px;
+        color: #888;
+        display: flex;
+        align-items: center;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        padding: 14px 20px;
+        border-bottom: 1px solid #f7f7f7;
+    }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+    .cart-item-img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border-radius: 6px;
+        border: 1px solid #f0f0f0;
+    }
+
+    .cart-item-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: #222;
+        text-decoration: none;
+    }
+
+        .cart-item-name:hover {
+            color: #e53935;
+        }
+
+    .cart-price {
+        font-size: 14px;
+        color: #333;
+        text-align: center;
+    }
+
+    .cart-total-price {
+        font-size: 14px;
+        color: #e53935;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .qty-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #ddd;
+        background: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        border-radius: 4px;
+    }
+
+        .qty-btn:hover {
+            background: #f5f5f5;
+        }
+
+    .qty-input {
+        width: 44px;
+        height: 30px;
+        border: 1px solid #ddd;
+        border-left: none;
+        border-right: none;
+        text-align: center;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .btn-remove {
+        color: #aaa;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+        .btn-remove:hover {
+            color: #e53935;
+        }
+
+    /* Thanh tổng tiền — nằm trong flow bình thường */
+    .cart-checkout-bar {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.08);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 12px;
+    }
+
+        .cart-checkout-bar .total-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .cart-checkout-bar .total-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e53935;
+            margin-left: 8px;
+        }
+
+    .btn-checkout {
+        background: #e53935;
+        color: #fff;
+        border: none;
+        padding: 12px 36px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-checkout:hover {
+            background: #c62828;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+
+<div class="cart-wrap">
+    <div class="container">
+        @if (Session["Cart"] == null)
+        {
+            <div class="cart-box text-center py-5">
+                <img src="~/Public/images/null.png" alt="Giỏ hàng trống" class="d-block m-auto mb-3" width="200" />
+                <p class="font-weight-bold text-muted mb-3">Giỏ hàng của bạn đang trống</p>
+                <a href="/" class="btn-checkout" style="padding:10px 30px; font-size:14px;">MUA NGAY</a>
+            </div>
+        }
+        else
+        {
+            double Tong = 0; int count = 0;
+            <div class="cart-box" id="checkout">
+                <div class="cart-header">
+                    <i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn
+                </div>
+
+                <!-- Header cột -->
+                <div class="cart-col-title">
+                    
+                    <div style="flex:1">Sản phẩm</div>
+                    <div style="width:130px; text-align:center">Đơn giá</div>
+                    <div style="width:140px; text-align:center">Số lượng</div>
+                    <div style="width:130px; text-align:center">Thành tiền</div>
+                    <div style="width:60px; text-align:center">Xóa</div>
+                </div>
+
+                <!-- Danh sách -->
+                @foreach (var c in (List<ModelCart>)Session["Cart"])
+                {
+                    count++;
+                    Tong += (c.Price * c.Quantity);
+                    <div class="cart-item">
+                        
+                        <!-- Ảnh + Tên -->
+                        <div style="flex:1; display:flex; align-items:center; gap:14px">
+                            <a href="~/@c.Slug">
+                                <img src="~/Public/images/products/@c.Image" alt="@c.Name" class="cart-item-img">
+                            </a>
+                            <div>
+                                <a href="~/@c.Slug" class="cart-item-name">@c.Name</a>
+                                @if (!string.IsNullOrEmpty(c.VariantInfo))
+                                {
+                                    <div style="font-size:12px; color:#888; margin-top:3px;">@c.VariantInfo</div>
+                                }
+                            </div>
+                        </div>
+                        <!-- Đơn giá -->
+                        <div class="cart-price" style="width:130px">@c.Price.ToString("N0")₫</div>
+                        <!-- Số lượng -->
+                        <div style="width:140px; text-align:center">
+                            <div class="qty-wrap">
+                                <button class="qty-btn update" data-id="@c.ProductID" data-options="minus">−</button>
+                                <input class="qty-input etd" type="number" value="@c.Quantity" min="1" data-id="@c.ProductID" disabled>
+                                <button class="qty-btn update" data-id="@c.ProductID" data-options="add">+</button>
+                            </div>
+                        </div>
+                        <!-- Thành tiền -->
+                        <div class="cart-total-price" style="width:130px">@((c.Price * c.Quantity).ToString("N0"))₫</div>
+                        <!-- Xóa -->
+                        <div style="width:60px; text-align:center">
+                            <a href="#" class="btn-remove update" data-id="@c.ProductID" data-options="remove">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Link xóa tất cả -->
+            <div class="text-right mb-2">
+                <a href="cart/removeall" class="text-muted text-decoration-none" style="font-size:13px">
+                    <i class="fas fa-trash mr-1"></i> Xóa tất cả
+                </a>
+            </div>
+
+            <!-- Thanh tổng tiền + Thanh toán (TRONG FLOW, không fixed) -->
+            <div class="cart-checkout-bar">
+                <div style="display:flex; align-items:center; gap:16px">
+                    
+                </div>
+                <div style="display:flex; align-items:center; gap:24px">
+                    <div>
+                        <span class="total-text">Tổng tiền hàng (@count sản phẩm):</span>
+                        <span class="total-amount">@Tong.ToString("N0")₫</span>
+                    </div>
+                    <a href="#" class="btn-checkout checkAuth">Thanh toán</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,370 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\module\\_slideshow.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\module\\_slideshow.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\site\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\site\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\library\\modelcart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\library\\modelcart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\areas\\admin\\views\\product\\_variantmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\areas\\admin\\views\\product\\_variantmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\site\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\site\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\shared\\_layoutsite.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\shared\\_layoutsite.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\module\\_popu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\module\\_popu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\site\\productcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\site\\productcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\module\\_listcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\module\\_listcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\controllers\\modulecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\controllers\\modulecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|f:\\duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\models\\websitebandogiadungdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\models\\websitebandogiadungdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\controllers\\sitecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\controllers\\sitecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\models\\mproductvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\models\\mproductvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\public\\css\\stylee.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\public\\css\\stylee.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\public\\js\\target.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\public\\js\\target.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\views\\module\\_mitc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\views\\module\\_mitc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|F:\\Duy\\laptoppk_update2\\laptoppk_update2\\websitebanhang\\public\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{77FA8AB9-6A6E-4D13-A733-98FB2D21F85F}|WebsiteBanHang\\Website.csproj|solutionrelative:websitebanhang\\public\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ModelCart.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Library\\ModelCart.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Library\\ModelCart.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Library\\ModelCart.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Library\\ModelCart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T08:37:41.271Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_ListCategory.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_ListCategory.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Module\\_ListCategory.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_ListCategory.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Module\\_ListCategory.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T02:11:32.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T08:31:57.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAnwOIAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T02:55:21.26Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_VariantManager.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Views\\Product\\_VariantManager.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Areas\\Admin\\Views\\Product\\_VariantManager.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Views\\Product\\_VariantManager.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Areas\\Admin\\Views\\Product\\_VariantManager.cshtml",
+              "ViewState": "AgIAAIkBAAAAAAAAAAAYwKYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T08:29:11.914Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProductDetail.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\ProductDetail.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Site\\ProductDetail.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\ProductDetail.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Site\\ProductDetail.cshtml",
+              "ViewState": "AgIAAJEBAAAAAAAAAAAnwKcBAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T08:48:09.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Controllers\\CartController.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\CartController.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAcwBUAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T08:46:47.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAACMBAAAAAAAAAAAcwDkBAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T07:49:41.977Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_SlideShow.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_SlideShow.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Module\\_SlideShow.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_SlideShow.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Module\\_SlideShow.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAmwAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T02:38:07.017Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ModuleController.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\ModuleController.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Controllers\\ModuleController.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\ModuleController.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Controllers\\ModuleController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAjwEcAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T02:16:11.153Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Home.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\Home.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Site\\Home.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\Home.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Site\\Home.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T02:31:33.136Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_Popu.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_Popu.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Module\\_Popu.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_Popu.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Module\\_Popu.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T02:35:58.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_LayoutSite.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Shared\\_LayoutSite.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Shared\\_LayoutSite.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Shared\\_LayoutSite.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Shared\\_LayoutSite.cshtml",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAAAOoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-13T10:54:54.041Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProductCategory.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\ProductCategory.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Site\\ProductCategory.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Site\\ProductCategory.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Site\\ProductCategory.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAYwHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T09:01:01.81Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "WebsiteBanDoGiaDungDbContext.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Models\\WebsiteBanDoGiaDungDbContext.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Models\\WebsiteBanDoGiaDungDbContext.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Models\\WebsiteBanDoGiaDungDbContext.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Models\\WebsiteBanDoGiaDungDbContext.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAowB8AAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T07:42:10.089Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SiteController.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\SiteController.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Controllers\\SiteController.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Controllers\\SiteController.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Controllers\\SiteController.cs",
+              "ViewState": "AgIAAP4AAAAAAAAAAAAzwN4AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T08:44:11.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MProductVariant.cs",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Models\\MProductVariant.cs",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Models\\MProductVariant.cs",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Models\\MProductVariant.cs",
+              "RelativeToolTip": "WebsiteBanHang\\Models\\MProductVariant.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAswB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T07:40:33.251Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "style.css",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\css\\style.css",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Public\\css\\style.css",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\css\\style.css",
+              "RelativeToolTip": "WebsiteBanHang\\Public\\css\\style.css",
+              "ViewState": "AgIAAEwFAAAAAAAAAAAYwFkFAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-12T09:55:39.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "stylee.css",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\css\\stylee.css",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Public\\css\\stylee.css",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\css\\stylee.css",
+              "RelativeToolTip": "WebsiteBanHang\\Public\\css\\stylee.css",
+              "ViewState": "AgIAADcEAAAAAAAAAAAAAD4EAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-12T09:36:45.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "target.min.js",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\js\\target.min.js",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Public\\js\\target.min.js",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Public\\js\\target.min.js",
+              "RelativeToolTip": "WebsiteBanHang\\Public\\js\\target.min.js",
+              "ViewState": "AgIAAGgBAAAAAAAAAAAIwIMBAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-12T08:33:07.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_MiTC.cshtml",
+              "DocumentMoniker": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_MiTC.cshtml",
+              "RelativeDocumentMoniker": "WebsiteBanHang\\Views\\Module\\_MiTC.cshtml",
+              "ToolTip": "F:\\Duy\\laptoppk_update2\\laptoppk_update2\\WebsiteBanHang\\Views\\Module\\_MiTC.cshtml",
+              "RelativeToolTip": "WebsiteBanHang\\Views\\Module\\_MiTC.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T02:49:48.1Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

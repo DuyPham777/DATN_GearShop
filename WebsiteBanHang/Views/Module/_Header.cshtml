@@ -1,0 +1,525 @@
+﻿@model IEnumerable<WebsiteLaptopphukien.Models.MCategory>
+
+<style>
+    /* ===== GEARSHOP HEADER — WHITE MODERN ===== */
+    .gs-topbar {
+        background: #f5f5f5;
+        border-bottom: 1px solid #e8e8e8;
+        padding: 5px 0;
+        font-size: 12px;
+        color: #666;
+    }
+
+        .gs-topbar a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+
+            .gs-topbar a:hover {
+                color: #e53935;
+            }
+
+        .gs-topbar i {
+            margin-right: 4px;
+            color: #e53935;
+        }
+
+    .gs-mainbar {
+        background: #fff;
+        border-bottom: 2px solid #e53935;
+        padding: 12px 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+
+        .gs-mainbar .container-91 {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+    .gs-logo {
+        font-size: 28px;
+        font-weight: 900;
+        color: #111;
+        text-decoration: none;
+        white-space: nowrap;
+        letter-spacing: -1px;
+        flex-shrink: 0;
+    }
+
+        .gs-logo span {
+            color: #e53935;
+        }
+
+        .gs-logo:hover {
+            text-decoration: none;
+            color: #111;
+        }
+
+    .gs-search {
+        flex: 1;
+        display: flex;
+        height: 42px;
+        border: 2px solid #e53935;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        .gs-search input {
+            flex: 1;
+            border: none;
+            padding: 0 16px;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+        }
+
+            .gs-search input::placeholder {
+                color: #aaa;
+            }
+
+        .gs-search button {
+            width: 50px;
+            background: #e53935;
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+            .gs-search button:hover {
+                background: #c62828;
+            }
+
+    .gs-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+    }
+
+    /* Giỏ hàng */
+    .gs-cart-wrap {
+        position: relative;
+    }
+
+    .gs-cart-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #222;
+        font-size: 12px;
+        padding: 0;
+        position: relative;
+    }
+
+        .gs-cart-btn i {
+            font-size: 22px;
+            color: #333;
+        }
+
+    .gs-cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+        background: #e53935;
+        color: #fff;
+        font-size: 10px;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .gs-cart-label {
+        color: #555;
+        margin-top: 2px;
+    }
+
+    .gs-cart-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 340px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(0,0,0,.12);
+        z-index: 9999;
+        border: 1px solid #f0f0f0;
+    }
+
+    .gs-cart-wrap:hover .gs-cart-dropdown {
+        display: block;
+    }
+
+    .gs-cart-dropdown-head {
+        padding: 12px 16px;
+        font-weight: 700;
+        font-size: 14px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #222;
+    }
+
+    .gs-cart-dropdown ul {
+        list-style: none;
+        margin: 0;
+        padding: 0 12px;
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+    .gs-cart-dropdown li {
+        border-bottom: 1px solid #f7f7f7;
+        padding: 10px 0;
+    }
+
+    .gs-cart-dropdown-foot {
+        padding: 10px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #f0f0f0;
+    }
+
+        .gs-cart-dropdown-foot .total {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+            .gs-cart-dropdown-foot .total span {
+                color: #e53935;
+            }
+
+    .gs-btn-checkout {
+        background: #e53935;
+        color: #fff;
+        border: none;
+        padding: 7px 18px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .gs-btn-checkout:hover {
+            background: #c62828;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .gs-store-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #555;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+        .gs-store-link i {
+            font-size: 20px;
+            color: #e53935;
+            margin-bottom: 2px;
+        }
+
+        .gs-store-link:hover {
+            color: #e53935;
+            text-decoration: none;
+        }
+
+    /* Category bar */
+    .gs-catbar {
+        background: #fff;
+        border-bottom: 1px solid #ebebeb;
+    }
+
+        .gs-catbar .container-91 {
+            display: flex;
+            align-items: stretch;
+        }
+
+    .gs-cat-toggle {
+        background: #e53935;
+        color: #fff;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        position: relative;
+        user-select: none;
+        flex-shrink: 0;
+    }
+
+        .gs-cat-toggle:hover {
+            background: #c62828;
+        }
+
+    .gs-cat-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 240px;
+        background: #fff;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.1);
+        z-index: 9999;
+        border: 1px solid #f0f0f0;
+        border-top: none;
+    }
+
+    .gs-cat-toggle:hover .gs-cat-menu {
+        display: block;
+    }
+
+    .gs-cat-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+    }
+
+        .gs-cat-menu ul li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .gs-cat-menu ul li a:hover {
+                background: #fff5f5;
+                color: #e53935;
+            }
+
+        .gs-cat-menu ul li {
+            position: relative;
+        }
+
+    .gs-submenu {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        width: 200px;
+        background: #fff;
+        box-shadow: 4px 4px 16px rgba(0,0,0,.08);
+        border-radius: 0 8px 8px 8px;
+        border: 1px solid #f0f0f0;
+        z-index: 99999;
+    }
+
+    .gs-cat-menu ul li:hover .gs-submenu {
+        display: block;
+    }
+
+    .gs-submenu ul {
+        padding: 4px 0;
+    }
+
+        .gs-submenu ul li a {
+            font-size: 13px;
+            color: #555;
+            padding: 9px 16px;
+        }
+
+            .gs-submenu ul li a:hover {
+                color: #e53935;
+                background: #fff5f5;
+            }
+
+    .gs-quicknav {
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        gap: 4px;
+        flex: 1;
+        overflow: hidden;
+    }
+
+        .gs-quicknav a {
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            text-decoration: none;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            display: block;
+        }
+
+            .gs-quicknav a:hover {
+                color: #e53935;
+                border-bottom-color: #e53935;
+                text-decoration: none;
+            }
+
+            .gs-quicknav a.hot {
+                color: #e53935;
+                font-weight: 700;
+            }
+
+    .gs-hotline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #333;
+        padding: 0 16px;
+        border-left: 1px solid #f0f0f0;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+        .gs-hotline strong {
+            color: #e53935;
+            font-size: 15px;
+        }
+
+        .gs-hotline i {
+            color: #e53935;
+            font-size: 18px;
+        }
+</style>
+
+<!-- TOP BAR -->
+<div class="gs-topbar">
+    <div class="container-91" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <i class="fas fa-map-marker-alt"></i>
+            <a href="/lien-he">Hệ thống cửa hàng</a>
+            <a href="/tin-tuc"><i class="fas fa-newspaper"></i> Tin tức công nghệ</a>
+        </div>
+        <div>
+            <i class="fas fa-truck"></i> Giao hàng toàn quốc
+            <a href="#"><i class="fas fa-headset"></i> Hỗ trợ 24/7</a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN BAR -->
+<div class="gs-mainbar">
+    <div class="container-91">
+
+        <a href="/" class="gs-logo">Gear<span>Shop</span></a>
+
+        @using (Html.BeginForm("Search", "Site", FormMethod.Get, new { @class = "gs-search" }))
+        {
+            <input type="text" name="key" placeholder="Tìm điện thoại, laptop, tai nghe, chuột..." value="@(Session["keywords"] ?? "")">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        }
+
+        <div class="gs-actions">
+
+            <!-- Giỏ hàng -->
+            <div class="gs-cart-wrap">
+                <a href="~/gio-hang" style="text-decoration:none">
+                    <button class="gs-cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="gs-cart-badge">
+                            @(Session["Cart"] != null ? ((List<WebsiteLaptopphukien.Library.ModelCart>)Session["Cart"]).Count() : 0)
+                        </span>
+                        <span class="gs-cart-label">Giỏ hàng</span>
+                    </button>
+                </a>
+               
+
+            </div>
+
+            <!-- Cửa hàng gần nhất -->
+            <a href="/Recommend/GetAddress" class="gs-store-link">
+                <i class="fas fa-map-marker-alt"></i>
+                Cửa hàng
+            </a>
+
+            <!-- Login -->
+            <div>@Html.Action("Login", "Module")</div>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORY BAR -->
+<div class="gs-catbar">
+    <div class="container-91">
+
+        <div class="gs-cat-toggle" style="position:relative">
+            <i class="fas fa-th-large"></i> Danh mục <i class="fas fa-chevron-down" style="font-size:10px"></i>
+            <div class="gs-cat-menu">
+                <ul>
+                    @{int idx = 1;}
+                    @foreach (var c in Model)
+                    {
+                        if (c.ParentID == 0)
+                        {
+                            var children = Model.Where(d => d.ParentID == c.ID).ToList();
+                            <li>
+                                <a href="~/@c.Slug">
+                                    <span><i class="nicon-@idx" style="width:20px; display:inline-block"></i> @c.Name</span>
+                                    @if (children.Any())
+                                    {<i class="fas fa-chevron-right" style="font-size:10px; color:#ccc"></i>}
+                                </a>
+                                @if (children.Any())
+                                {
+                                    <div class="gs-submenu">
+                                        <ul>
+                                            @foreach (var d in children)
+                                            {
+                                                <li><a href="~/@d.Slug"><span>@d.Name</span></a></li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+                            </li>
+                            idx++;
+                        }
+                    }
+                    <li><a href="/tin-tuc"><span><i class="fas fa-newspaper" style="width:20px; display:inline-block"></i> Tin tức</span></a></li>
+                    <li><a href="/lien-he"><span><i class="fas fa-headset" style="width:20px; display:inline-block"></i> Liên hệ</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gs-quicknav">
+            @foreach (var t in ViewBag.Promotion)
+            {
+                <a href="@t.Slug">@t.Title</a>
+            }
+            <a href="/dien-thoai">Điện thoại</a>
+            <a href="/laptop">Laptop</a>
+            <a href="/tai-nghe">Tai nghe</a>
+            <a href="/chuot">Chuột</a>
+            <a href="/ban-phim">Bàn phím</a>
+            <a href="/tivi-man-hinh">Tivi</a>
+            <a href="/san-pham" class="hot">🔥 Deal hot</a>
+        </div>
+
+        <div class="gs-hotline">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+                <div style="font-size:11px; color:#888">Hotline miễn phí</div>
+                <strong>1800 xxxx</strong>
+            </div>
+        </div>
+
+    </div>
+    
+</div>

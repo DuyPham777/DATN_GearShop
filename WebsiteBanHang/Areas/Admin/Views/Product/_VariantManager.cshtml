@@ -1,0 +1,422 @@
+﻿@* Đặt file tại: Areas/Admin/Views/Product/_VariantManager.cshtml *@
+@model int?
+
+@{
+    int productId = Model ?? 0;
+}
+
+<div class="card mt-4 shadow-sm" id="variant-manager">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="fas fa-sliders-h mr-2"></i>Quản lý biến thể sản phẩm</h6>
+        <span id="total-qty-badge" class="badge badge-warning"></span>
+    </div>
+    <div class="card-body">
+
+        <!-- Bước 1 -->
+        <div class="border rounded p-3 mb-4 bg-light">
+            <h6 class="font-weight-bold mb-3">
+                <i class="fas fa-cog mr-1 text-primary"></i>
+                Bước 1: Đặt tên thuộc tính biến thể
+                <small class="text-muted font-weight-normal">(VD: Điện thoại → Màu sắc + Dung lượng | Laptop → RAM + Ổ cứng)</small>
+            </h6>
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="small font-weight-bold">Thuộc tính 1</label>
+                    <input type="text" id="attr1-label" class="form-control form-control-sm" placeholder="VD: Màu sắc, RAM...">
+                    <div class="form-check mt-1">
+                        <input type="checkbox" id="attr1-has-color" class="form-check-input">
+                        <label class="form-check-label small" for="attr1-has-color">Cho phép chọn màu hex</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-weight-bold">Thuộc tính 2 <span class="text-muted">(tuỳ chọn)</span></label>
+                    <input type="text" id="attr2-label" class="form-control form-control-sm" placeholder="VD: Dung lượng, Ổ cứng...">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveConfig()">
+                        <i class="fas fa-save mr-1"></i>Lưu cấu hình
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="variant-section" style="display:none">
+            <!-- Bước 2 -->
+            <div class="border rounded p-3 mb-3 bg-light">
+                <h6 class="font-weight-bold mb-3"><i class="fas fa-plus-circle mr-1 text-success"></i>Bước 2: Thêm giá trị thuộc tính</h6>
+                <div class="row">
+                    <div class="col-md-5">
+                        <label class="small font-weight-bold" id="attr1-tag-label">Thuộc tính 1</label>
+                        <div id="attr1-tags" class="d-flex flex-wrap mb-2" style="gap:4px;"></div>
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="new-attr1-val" class="form-control" placeholder="Nhập giá trị...">
+                            <input type="color" id="new-attr1-color" class="form-control" style="width:40px;padding:2px;display:none;" value="#000000">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-success" onclick="addAttr1()"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5" id="attr2-section">
+                        <label class="small font-weight-bold" id="attr2-tag-label">Thuộc tính 2</label>
+                        <div id="attr2-tags" class="d-flex flex-wrap mb-2" style="gap:4px;"></div>
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="new-attr2-val" class="form-control" placeholder="Nhập giá trị...">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-success" onclick="addAttr2()"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="border rounded p-3 mb-3 bg-white">
+                <h6 class="font-weight-bold mb-3"><i class="fas fa-layer-group mr-1 text-info"></i>Bước 3: Thêm biến thể</h6>
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <label class="small" id="sel-attr1-label">Thuộc tính 1</label>
+                        <select id="sel-attr1" class="form-control form-control-sm"></select>
+                    </div>
+                    <div class="col-md-2" id="sel-attr2-wrap">
+                        <label class="small" id="sel-attr2-label">Thuộc tính 2</label>
+                        <select id="sel-attr2" class="form-control form-control-sm"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small">Giá gốc (đ)</label>
+                        <input type="number" id="add-price" class="form-control form-control-sm" placeholder="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small">Giá KM (đ)</label>
+                        <input type="number" id="add-proprice" class="form-control form-control-sm" placeholder="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small">Số lượng</label>
+                        <input type="number" id="add-qty" class="form-control form-control-sm" value="0">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-sm btn-success btn-block" onclick="addVariant()">
+                            <i class="fas fa-plus"></i> Thêm
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng biến thể -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th id="th-attr1">Thuộc tính 1</th>
+                            <th id="th-attr2">Thuộc tính 2</th>
+                            <th>Giá gốc</th>
+                            <th>Giá KM</th>
+                            <th>Số lượng</th>
+                            <th>Ảnh màu</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="variant-tbody">
+                        <tr><td colspan="7" class="text-center text-muted">Chưa có biến thể</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-light">
+                            <td colspan="5" class="text-right font-weight-bold">Tổng số lượng:</td>
+                            <td id="total-qty-cell" class="font-weight-bold text-primary">0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal upload ảnh -->
+<div class="modal fade" id="imgModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title">Ảnh cho biến thể</h6>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="img-preview" src="" style="max-width:100%; max-height:160px; display:none; border-radius:6px; margin-bottom:10px;">
+                <div id="img-current" class="text-muted small mb-2"></div>
+                <input type="file" id="img-file-input" accept="image/*" class="form-control-file">
+                <input type="hidden" id="img-variant-id">
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="uploadVariantImage()">
+                    <i class="fas fa-upload mr-1"></i>Upload
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .attr-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 2px;
+        background: #e3f2fd;
+        border: 1px solid #90caf9;
+    }
+
+        .attr-tag .color-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+        }
+
+        .attr-tag .rm {
+            color: #e53935;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+    .v-img-thumb {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .v-img-thumb:hover {
+            border-color: #e53935;
+            transform: scale(1.1);
+        }
+
+    .v-no-img {
+        font-size: 11px;
+        color: #aaa;
+        cursor: pointer;
+        border: 1px dashed #ccc;
+        padding: 4px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+        .v-no-img:hover {
+            color: #e53935;
+            border-color: #e53935;
+        }
+</style>
+
+<script>
+    const PROD_ID = @productId;
+    let cfg = { attr1Label: '', attr1HasColor: false, attr2Label: '' };
+    let attr1Values = [];
+    let attr2Values = [];
+
+    $(function () { loadConfig(); });
+
+    function loadConfig() {
+        $.get('/Admin/Product/GetVariantConfig/' + PROD_ID, function (d) {
+            if (d) {
+                cfg = d;
+                $('#attr1-label').val(d.attr1Label);
+                $('#attr1-has-color').prop('checked', d.attr1HasColor);
+                $('#attr2-label').val(d.attr2Label);
+                applyConfig();
+                loadVariants();
+            }
+        });
+    }
+
+    function saveConfig() {
+        cfg.attr1Label = $('#attr1-label').val().trim();
+        cfg.attr1HasColor = $('#attr1-has-color').is(':checked');
+        cfg.attr2Label = $('#attr2-label').val().trim();
+        if (!cfg.attr1Label) return alert('Vui lòng nhập tên thuộc tính 1');
+        $.post('/Admin/Product/SaveVariantConfig', {
+            productID: PROD_ID, attr1Label: cfg.attr1Label,
+            attr1HasColor: cfg.attr1HasColor, attr2Label: cfg.attr2Label
+        }, function (res) {
+            if (res.success) { applyConfig(); alert('Đã lưu cấu hình!'); }
+        });
+    }
+
+    function applyConfig() {
+        if (!cfg.attr1Label) return;
+        $('#variant-section').show();
+        $('#attr1-tag-label, #sel-attr1-label, #th-attr1').text(cfg.attr1Label);
+        $('#new-attr1-color').toggle(cfg.attr1HasColor);
+        if (cfg.attr2Label) {
+            $('#attr2-section, #sel-attr2-wrap').show();
+            $('#attr2-tag-label, #sel-attr2-label, #th-attr2').text(cfg.attr2Label);
+        } else {
+            $('#attr2-section, #sel-attr2-wrap').hide();
+            $('#th-attr2').text('-');
+        }
+    }
+
+    function addAttr1() {
+        const val = $('#new-attr1-val').val().trim();
+        const color = cfg.attr1HasColor ? $('#new-attr1-color').val() : null;
+        if (!val) return;
+        if (attr1Values.find(x => x.val === val)) return alert('Giá trị đã tồn tại');
+        attr1Values.push({ val, color });
+        renderAttr1Tags();
+        $('#new-attr1-val').val('');
+    }
+    function removeAttr1(i) { attr1Values.splice(i, 1); renderAttr1Tags(); }
+    function renderAttr1Tags() {
+        const d = $('#attr1-tags').empty();
+        attr1Values.forEach((x, i) => {
+            const dot = x.color ? `<span class="color-dot" style="background:${x.color}"></span>` : '';
+            d.append(`<span class="attr-tag">${dot}${x.val}<span class="rm" onclick="removeAttr1(${i})">×</span></span>`);
+        });
+        const sel = $('#sel-attr1').empty().append('<option value="">-- Chọn --</option>');
+        attr1Values.forEach(x => sel.append(`<option value="${x.val}" data-color="${x.color || ''}">${x.val}</option>`));
+    }
+
+    function addAttr2() {
+        const val = $('#new-attr2-val').val().trim().toUpperCase();
+        if (!val) return;
+        if (attr2Values.includes(val)) return alert('Giá trị đã tồn tại');
+        attr2Values.push(val);
+        renderAttr2Tags();
+        $('#new-attr2-val').val('');
+    }
+    function removeAttr2(i) { attr2Values.splice(i, 1); renderAttr2Tags(); }
+    function renderAttr2Tags() {
+        const d = $('#attr2-tags').empty();
+        attr2Values.forEach((s, i) => {
+            d.append(`<span class="attr-tag">${s}<span class="rm" onclick="removeAttr2(${i})">×</span></span>`);
+        });
+        const sel = $('#sel-attr2').empty().append('<option value="">-- Chọn --</option>');
+        attr2Values.forEach(s => sel.append(`<option value="${s}">${s}</option>`));
+    }
+
+    function loadVariants() {
+        $('#variant-section').show();
+        $.get('/Admin/Product/GetVariants/' + PROD_ID, function (data) {
+            const tbody = $('#variant-tbody').empty();
+            if (!data.length) {
+                tbody.html('<tr><td colspan="7" class="text-center text-muted">Chưa có biến thể</td></tr>');
+                $('#total-qty-cell, #total-qty-badge').text('0');
+                return;
+            }
+            let total = 0;
+            let a1Set = {}, a2Set = {};
+            data.forEach(v => {
+                if (v.Attr1Value) a1Set[v.Attr1Value] = v.Attr1Color;
+                if (v.Attr2Value) a2Set[v.Attr2Value] = true;
+            });
+            attr1Values = Object.entries(a1Set).map(([val, color]) => ({ val, color }));
+            attr2Values = Object.keys(a2Set);
+            renderAttr1Tags(); renderAttr2Tags();
+
+            data.forEach(v => {
+                total += v.Quantity;
+                const dot = v.Attr1Color
+                    ? `<span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:${v.Attr1Color};border:1px solid #ccc;margin-right:4px;vertical-align:middle;"></span>`
+                    : '';
+                const imgHtml = v.Image
+                    ? `<img src="/Public/images/products/${v.Image}" class="v-img-thumb" onclick="openImgModal(${v.ID},'${v.Image}')" title="Click để đổi ảnh">`
+                    : `<span class="v-no-img" onclick="openImgModal(${v.ID},'')"><i class="fas fa-image mr-1"></i>Thêm ảnh</span>`;
+
+                tbody.append(`<tr id="vrow-${v.ID}">
+                    <td>${dot}${v.Attr1Value || '-'}</td>
+                    <td>${v.Attr2Value ? `<span class="badge badge-info">${v.Attr2Value}</span>` : '-'}</td>
+                    <td><input type="number" class="form-control form-control-sm v-price" data-id="${v.ID}" value="${v.Price}" style="width:110px"></td>
+                    <td><input type="number" class="form-control form-control-sm v-proprice" data-id="${v.ID}" value="${v.ProPrice}" style="width:110px"></td>
+                    <td><input type="number" class="form-control form-control-sm v-qty" data-id="${v.ID}" value="${v.Quantity}" style="width:75px"></td>
+                    <td>${imgHtml}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-success" onclick="saveVariant(${v.ID})"><i class="fas fa-save"></i></button>
+                        <button type="button" class="btn btn-sm btn-danger ml-1" onclick="deleteVariant(${v.ID})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`);
+            });
+            $('#total-qty-cell').text(total);
+            $('#total-qty-badge').text('Tổng: ' + total + ' sp');
+        });
+    }
+
+    function addVariant() {
+        const a1 = $('#sel-attr1').val();
+        const a1color = $('#sel-attr1 option:selected').data('color') || '';
+        const a2 = $('#sel-attr2').val() || '';
+        const price = parseFloat($('#add-price').val()) || 0;
+        const proPrice = parseFloat($('#add-proprice').val()) || 0;
+        const qty = parseInt($('#add-qty').val()) || 0;
+        if (!a1) return alert('Vui lòng chọn ' + cfg.attr1Label);
+        $.post('/Admin/Product/AddVariant', {
+            productID: PROD_ID, attr1Value: a1, attr1Color: a1color,
+            attr2Value: a2, price, proPrice, quantity: qty
+        }, function (res) {
+            if (res.success) loadVariants();
+            else alert(res.message || 'Lỗi');
+        });
+    }
+
+    function saveVariant(id) {
+        $.post('/Admin/Product/UpdateVariant', {
+            id,
+            price: $(`.v-price[data-id=${id}]`).val(),
+            proPrice: $(`.v-proprice[data-id=${id}]`).val(),
+            quantity: $(`.v-qty[data-id=${id}]`).val()
+        }, function (res) { if (res.success) loadVariants(); });
+    }
+
+    function deleteVariant(id) {
+        if (!confirm('Xoá biến thể này?')) return;
+        $.post('/Admin/Product/DeleteVariant', { id }, function () { loadVariants(); });
+    }
+
+    // ---- Upload ảnh biến thể ----
+    function openImgModal(variantId, currentImg) {
+        $('#img-variant-id').val(variantId);
+        $('#img-file-input').val('');
+        if (currentImg) {
+            $('#img-preview').attr('src', '/Public/images/products/' + currentImg).show();
+            $('#img-current').text('Ảnh hiện tại: ' + currentImg);
+        } else {
+            $('#img-preview').hide();
+            $('#img-current').text('Chưa có ảnh');
+        }
+        $('#imgModal').modal('show');
+    }
+
+    $('#img-file-input').on('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => $('#img-preview').attr('src', e.target.result).show();
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function uploadVariantImage() {
+        const variantId = $('#img-variant-id').val();
+        const file = $('#img-file-input')[0].files[0];
+        if (!file) return alert('Vui lòng chọn file ảnh');
+        const formData = new FormData();
+        formData.append('id', variantId);
+        formData.append('image', file);
+        $.ajax({
+            url: '/Admin/Product/UploadVariantImage',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                if (res.success) { $('#imgModal').modal('hide'); loadVariants(); }
+                else alert(res.message || 'Upload thất bại');
+            }
+        });
+    }
+</script>
+

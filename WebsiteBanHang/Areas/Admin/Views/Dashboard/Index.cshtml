@@ -1,0 +1,294 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int role = Convert.ToInt32(Session["Admin_Role"]);
+
+    // Truy vấn DB thẳng trong View
+    var db = new WebsiteLaptopphukien.Models.WebsiteBanDoGiaDungDbContext();
+    var today = DateTime.Today;
+
+    // 7 ngày
+    var labels7 = new List<string>();
+    var data7 = new List<double>();
+    for (int i = 6; i >= 0; i--)
+    {
+        var d = today.AddDays(-i);
+        labels7.Add(d.ToString("dd/MM"));
+        var ids = db.Orders.Where(o => o.Status == 3 && System.Data.Entity.DbFunctions.TruncateTime(o.CreateDate) == d).Select(o => o.ID).ToList();
+        double total = ids.Any() ? db.Orderdetails.Where(x => ids.Contains(x.OrderID)).Sum(x => (double?)x.Amount) ?? 0 : 0;
+        data7.Add(total);
+    }
+
+    // 6 tháng
+    var labels6M = new List<string>();
+    var data6M = new List<double>();
+    for (int i = 5; i >= 0; i--)
+    {
+        var m = today.AddMonths(-i);
+        labels6M.Add("T" + m.Month + "/" + m.Year);
+        var ids = db.Orders.Where(o => o.Status == 3 && o.CreateDate.Month == m.Month && o.CreateDate.Year == m.Year).Select(o => o.ID).ToList();
+        double total = ids.Any() ? db.Orderdetails.Where(x => ids.Contains(x.OrderID)).Sum(x => (double?)x.Amount) ?? 0 : 0;
+        data6M.Add(total);
+    }
+
+    // 12 tháng trong năm
+    var labelsYear = new List<string>();
+    var dataYear = new List<double>();
+    for (int m = 1; m <= 12; m++)
+    {
+        labelsYear.Add("T" + m);
+        var ids = db.Orders.Where(o => o.Status == 3 && o.CreateDate.Month == m && o.CreateDate.Year == today.Year).Select(o => o.ID).ToList();
+        double total = ids.Any() ? db.Orderdetails.Where(x => ids.Contains(x.OrderID)).Sum(x => (double?)x.Amount) ?? 0 : 0;
+        dataYear.Add(total);
+    }
+
+    // Trạng thái đơn hàng
+    int s1 = db.Orders.Count(o => o.Status == 1);
+    int s2 = db.Orders.Count(o => o.Status == 2);
+    int s3 = db.Orders.Count(o => o.Status == 3);
+    int s0 = db.Orders.Count(o => o.Status == 0);
+
+    // Top 5 sản phẩm bán chạy
+    var top5 = db.Orderdetails
+        .GroupBy(d => d.ProductID)
+        .Select(g => new { ProductID = g.Key, TotalQty = g.Sum(d => d.Quantity) })
+        .OrderByDescending(g => g.TotalQty)
+        .Take(5).ToList();
+    var topNames = new List<string>();
+    var topQty = new List<int>();
+    foreach (var item in top5)
+    {
+        var p = db.Products.Find(item.ProductID);
+        topNames.Add(p != null ? (p.Name.Length > 20 ? p.Name.Substring(0, 20) + "..." : p.Name) : "N/A");
+        topQty.Add(item.TotalQty);
+    }
+
+    // JSON
+    var json = new System.Web.Script.Serialization.JavaScriptSerializer();
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6"><h1 class="m-0 text-dark">Dashboard</h1></div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- THỐNG KÊ NHANH -->
+        <div class="row">
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner"><h3>@ViewBag.CountOrderCancel</h3><p>Đơn hàng mới</p></div>
+                    <div class="icon"><i class="ion ion-bag"></i></div>
+                    <a href="~/Admin/Order/Index" class="small-box-footer">Xem thêm <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                    <div class="inner"><h3>@ViewBag.CountOrderSuccess</h3><p>Đơn hàng hoàn thành</p></div>
+                    <div class="icon"><i class="ion ion-stats-bars"></i></div>
+                    <a href="~/Admin/Order/Index" class="small-box-footer">Xem thêm <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            @if (role == 1)
+            {
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-warning">
+                        <div class="inner"><h3>@ViewBag.CountUser</h3><p>Thành viên</p></div>
+                        <div class="icon"><i class="ion ion-person-add"></i></div>
+                        <a href="~/Admin/User/Index" class="small-box-footer">Xem thêm <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="small-box bg-danger">
+                        <div class="inner"><h3>@ViewBag.CountContactDoneReply</h3><p>Liên hệ chưa trả lời</p></div>
+                        <div class="icon"><i class="ion ion-pie-graph"></i></div>
+                        <a href="~/Admin/Contact/Index" class="small-box-footer">Xem thêm <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            }
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>@(((decimal)ViewBag.Total).ToString("#,###"))đ</h3>
+                        <p>Tổng doanh thu</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HÀNG 1: Line 7 ngày + Donut trạng thái -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card card-outline card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-line mr-1"></i> Doanh thu 7 ngày qua</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chart7Day" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-outline card-danger">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-pie mr-1"></i> Trạng thái đơn hàng</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartDonut" height="200"></canvas>
+                        <div class="mt-2" style="font-size:12px; line-height:2">
+                            <span style="color:#ffc107">■</span> Chờ xử lý: <b>@s1</b> &nbsp;
+                            <span style="color:#17a2b8">■</span> Đang giao: <b>@s2</b> <br>
+                            <span style="color:#28a745">■</span> Hoàn thành: <b>@s3</b> &nbsp;
+                            <span style="color:#dc3545">■</span> Đã hủy: <b>@s0</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HÀNG 2: Area 6 tháng + Bar top 5 -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-outline card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-area mr-1"></i> Doanh thu 6 tháng gần nhất</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chart6Month" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-outline card-success">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-trophy mr-1"></i> Top 5 sản phẩm bán chạy</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartTop5" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HÀNG 3: Bar doanh thu năm -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-outline card-info">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-bar mr-1"></i> Doanh thu theo năm @today.Year</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartYear" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    // 1. Line - 7 ngày
+    new Chart(document.getElementById('chart7Day'), {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(json.Serialize(labels7)),
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: @Html.Raw(json.Serialize(data7)),
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0,123,255,0.1)',
+                fill: true, tension: 0.4, pointRadius: 4,
+                pointBackgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { ticks: { callback: v => v.toLocaleString('vi-VN') + 'đ' } } }
+        }
+    });
+
+    // 2. Donut - Trạng thái đơn hàng
+    new Chart(document.getElementById('chartDonut'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Chờ xử lý','Đang giao','Hoàn thành','Đã hủy'],
+            datasets: [{
+                data: [@s1, @s2, @s3, @s0],
+                backgroundColor: ['#ffc107','#17a2b8','#28a745','#dc3545'],
+                borderWidth: 2
+            }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // 3. Area - 6 tháng
+    new Chart(document.getElementById('chart6Month'), {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(json.Serialize(labels6M)),
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: @Html.Raw(json.Serialize(data6M)),
+                borderColor: '#ffc107',
+                backgroundColor: 'rgba(255,193,7,0.25)',
+                fill: true, tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { ticks: { callback: v => v.toLocaleString('vi-VN') + 'đ' } } }
+        }
+    });
+
+    // 4. Bar - Top 5 sản phẩm
+    new Chart(document.getElementById('chartTop5'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(json.Serialize(topNames)),
+            datasets: [{
+                label: 'Số lượng bán',
+                data: @Html.Raw(json.Serialize(topQty)),
+                backgroundColor: ['#007bff','#28a745','#ffc107','#17a2b8','#dc3545'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // 5. Bar - Doanh thu theo năm
+    new Chart(document.getElementById('chartYear'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(json.Serialize(labelsYear)),
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: @Html.Raw(json.Serialize(dataYear)),
+                backgroundColor: 'rgba(23,162,184,0.7)',
+                borderColor: '#17a2b8',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { ticks: { callback: v => v.toLocaleString('vi-VN') + 'đ' } } }
+        }
+    });
+</script>

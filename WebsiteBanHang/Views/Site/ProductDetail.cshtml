@@ -1,0 +1,426 @@
+﻿@model WebsiteLaptopphukien.Models.MProduct
+@{
+    ViewBag.Title = Model.Name;
+    ViewBag.MetaKey = Model.MetaKey;
+    ViewBag.MetaDesc = Model.MetaDesc;
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<style>
+    .breadcrumb-c .dsfsd a::after {
+        content: "";
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+<div class="breadcrumb-c clearfix">
+    <ul class="container-91">
+        <li><a href="/">Trang chủ </a></li>
+        <li class="dsfsd"><a href="~/@ViewBag.CS"> @ViewBag.CN</a></li>
+    </ul>
+</div>
+
+<div class="container-91 detail-pt clearfix mt-2">
+
+    <div class="title-top pb-1">
+        <div class="row">
+            <div class="col-9">
+                @Model.Name
+            </div>
+            <div class="col-3">
+                <div class="text-right">
+                    <div class="fb-like" data-href="https://localhost:44376/Site/ProductDetail" data-width="" data-layout="standard" data-action="like" data-size="small" data-share="true"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="row my-3">
+        <div class="col-5">
+            <a href=""> <img class="img-product mt-5" src="~/Public/images/products/@Model.Image" alt="" width="90%"></a>
+        </div>
+        <div class="col-4">
+
+
+            @* Chèn đoạn này vào ProductDetail.cshtml, thay thế phần .bao-gia và chọn số lượng *@
+
+            @{
+                var variants = ViewBag.Variants as List<WebsiteLaptopphukien.Models.MProductVariant>
+                               ?? new List<WebsiteLaptopphukien.Models.MProductVariant>();
+                var cfg = ViewBag.VariantConfig as WebsiteLaptopphukien.Models.MProductVariantConfig;
+                bool hasVariants = variants.Any() && cfg != null;
+
+                // Lấy giá trị unique của attr1 và attr2
+                var attr1List = variants.Select(v => new { v.Attr1Value, v.Attr1Color })
+                                        .GroupBy(v => v.Attr1Value).Select(g => g.First()).ToList();
+                var attr2List = variants.Select(v => v.Attr2Value).Where(v => !string.IsNullOrEmpty(v))
+                                        .Distinct().ToList();
+            }
+
+            @if (hasVariants)
+            {
+                var firstVariant = variants.First();
+                double displayPrice = firstVariant.ProPrice > 0 && firstVariant.ProPrice < firstVariant.Price
+                                      ? firstVariant.ProPrice : firstVariant.Price;
+
+                <!-- Giá (cập nhật theo JS) -->
+                <div class="bao-gia clearfix">
+                    <h5 class="font-weight-bold" id="display-price" style="color:#bf081f; font-size:1.5rem;">
+                        @String.Format("{0:0,0₫}", displayPrice)
+                    </h5>
+                    <span id="display-old-price" class="text-secondary"
+                          style="text-decoration:line-through; font-size:0.9rem; @(firstVariant.ProPrice > 0 && firstVariant.ProPrice < firstVariant.Price ? "" : "display:none")">
+                        @String.Format("{0:0,0₫}", firstVariant.Price)
+                    </span>
+                </div>
+
+                <!-- Thuộc tính 1 (VD: Màu sắc, RAM, Kích thước) -->
+                if (attr1List.Any())
+                {
+                    <div class="my-3">
+                        <small class="font-weight-bold text-secondary d-block mb-2">@cfg.Attr1Label:</small>
+                        <div class="d-flex flex-wrap" id="attr1-options" style="gap:8px;">
+                            @foreach (var a in attr1List)
+                            {
+                                <button class="variant-btn attr1-btn" data-val="@a.Attr1Value"
+                                        onclick="selectAttr1('@a.Attr1Value')"
+                                        style="border:2px solid #ddd; border-radius:8px; padding:6px 16px;
+                                   background:#fff; cursor:pointer; font-size:13px;
+                                   display:inline-flex; align-items:center; gap:6px; transition:all .15s;">
+                                    @if (!string.IsNullOrEmpty(a.Attr1Color))
+                                    {
+                                        <span style="width:14px;height:14px;border-radius:50%;
+                                         background:@a.Attr1Color;border:1px solid #ccc;
+                                         display:inline-block;flex-shrink:0;"></span>
+                                    }
+                                    @a.Attr1Value
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Thuộc tính 2 (VD: Dung lượng, Ổ cứng) — ẩn nếu không có -->
+                if (!string.IsNullOrEmpty(cfg.Attr2Label) && attr2List.Any())
+                {
+                    <div class="my-3">
+                        <small class="font-weight-bold text-secondary d-block mb-2">@cfg.Attr2Label:</small>
+                        <div class="d-flex flex-wrap" id="attr2-options" style="gap:8px;">
+                            @foreach (var s in attr2List)
+                            {
+                                <button class="variant-btn attr2-btn" data-val="@s"
+                                        onclick="selectAttr2('@s')"
+                                        style="border:2px solid #ddd; border-radius:8px; padding:6px 16px;
+                                   background:#fff; cursor:pointer; font-size:13px;
+                                   font-weight:600; transition:all .15s;">
+                                    @s
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Tình trạng -->
+                <div class="mb-3">
+                    <small class="text-secondary">Tình trạng: </small>
+                    <small id="stock-status" class="font-weight-bold text-success">Còn hàng</small>
+                    <small id="stock-qty" class="text-secondary ml-1"></small>
+                </div>
+
+                <input type="hidden" id="selected-variant-id" value="@firstVariant.ID" />
+
+                <style>
+                    .variant-btn.active {
+                        border-color: #ee4d2d !important;
+                        color: #ee4d2d;
+                        background: #fff5f3 !important;
+                    }
+
+                    .variant-btn.disabled-variant {
+                        opacity: 0.4;
+                        cursor: not-allowed;
+                        pointer-events: none;
+                    }
+                </style>
+
+                <script>
+        const VARIANTS = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(variants.Select(v => new {
+            id = v.ID,
+            attr1 = v.Attr1Value,
+            attr1Color = v.Attr1Color,
+            attr2 = v.Attr2Value,
+            price = v.Price,
+            proPrice = v.ProPrice,
+            quantity = v.Quantity,
+            status = v.Status
+        })));
+
+        const HAS_ATTR2 = '@(!string.IsNullOrEmpty(cfg.Attr2Label) && attr2List.Any() ? "1" : "0")' === '1';
+
+        let selAttr1 = VARIANTS[0]?.attr1 || '';
+        let selAttr2 = VARIANTS[0]?.attr2 || '';
+
+        function fmt(n) { return n.toLocaleString('vi-VN') + '₫'; }
+
+        function updateUI() {
+            let matched = HAS_ATTR2
+                ? VARIANTS.find(v => v.attr1 === selAttr1 && v.attr2 === selAttr2)
+                : VARIANTS.find(v => v.attr1 === selAttr1);
+
+            if (!matched) matched = VARIANTS.find(v => v.attr1 === selAttr1) || VARIANTS[0];
+
+            if (matched) {
+                $('#selected-variant-id').val(matched.id);
+                const price = matched.proPrice > 0 && matched.proPrice < matched.price
+                    ? matched.proPrice : matched.price;
+                $('#display-price').text(fmt(price));
+
+                if (matched.proPrice > 0 && matched.proPrice < matched.price) {
+                    $('#display-old-price').text(fmt(matched.price)).show();
+                } else { $('#display-old-price').hide(); }
+
+                if (matched.quantity > 0 && matched.status === 1) {
+                    $('#stock-status').text('Còn hàng').removeClass('text-danger').addClass('text-success');
+                    $('#stock-qty').text('(' + matched.quantity + ' sản phẩm)');
+                    $('#buy-btn button').prop('disabled', false).css('opacity', 1);
+                } else {
+                    $('#stock-status').text('Hết hàng').removeClass('text-success').addClass('text-danger');
+                    $('#stock-qty').text('');
+                    $('#buy-btn button').prop('disabled', true).css('opacity', 0.5);
+                }
+            }
+
+            // Highlight active
+            $('.attr1-btn').removeClass('active');
+            $(`.attr1-btn[data-val="${selAttr1}"]`).addClass('active');
+            $('.attr2-btn').removeClass('active');
+            $(`.attr2-btn[data-val="${selAttr2}"]`).addClass('active');
+
+            // Dim hết hàng theo attr1 đang chọn
+            if (HAS_ATTR2) {
+                $('.attr2-btn').removeClass('disabled-variant').each(function () {
+                    const a2 = $(this).data('val');
+                    const v = VARIANTS.find(x => x.attr1 === selAttr1 && x.attr2 === a2);
+                    if (!v || v.quantity === 0) $(this).addClass('disabled-variant');
+                });
+            }
+        }
+
+        function selectAttr1(val) { selAttr1 = val; updateUI(); }
+        function selectAttr2(val) { selAttr2 = val; updateUI(); }
+
+        $(function () { updateUI(); });
+                </script>
+            }
+            else
+            {
+                @* Sản phẩm không có biến thể — hiển thị giá bình thường *@
+                <div class="bao-gia clearfix">
+                    <h5 class="font-weight-bold" style="color:#bf081f; font-size:1.5rem;">
+                        @String.Format("{0:0,0₫}", Model.ProPrice > 0 && Model.ProPrice < Model.Price ? Model.ProPrice : Model.Price)
+                    </h5>
+                    @if (Model.ProPrice > 0 && Model.ProPrice < Model.Price)
+                    {
+                        <span class="text-secondary" style="text-decoration:line-through; font-size:0.9rem;">
+                            @String.Format("{0:0,0₫}", Model.Price)
+                        </span>
+                    }
+                </div>
+            }
+
+
+
+
+            @Html.Raw(Model.Detail)
+            @*<div class="row my-2 border">
+            <div class="col-12 bg-light">
+                <div class="pl-3 font-weight-bold py-2 mt-2 float-left">KHUYẾN MẠI</div> <small class="float-left text-secondary pl-2 pt-3"> (Áp dụng dự kiến đến 07/07/2027)</small>
+            </div>
+            <div class="col-12" style="min-height:200px">
+                @{int count = 1;
+                    foreach (var i in Model.NewPromotion.Split(new[] { '\n' }))
+                    {
+                        <small class="rounded-circle bg-primary px-1 text-light d-inline">@count</small> <small class="text-dark"> @i</small><br>
+                        count++;
+                    }
+                }
+            </div>
+        </div>*@
+
+
+
+            <div class="mt-3">
+                <small class="text-secondary d-inline pr-3">Số lượng</small>
+
+                <div class="btn btn-white rounded-0 border tru" onclick="return Tru();"
+                     style="width:30px; height:30px;margin-top:-2px; line-height:15px;font-weight: bold;">
+                    -
+                </div>
+                <input type="number" style="width:50px; height:30px;margin:0 -6px;outline:0;text-align:center"
+                       class="rounded-0 border text-secondary etd pl-3 border-right-0" value="1" min="1"
+                       id="qtyDpt">
+                <div class="btn btn-white rounded-0 border cong" onclick="return Cong();"
+                     style="width:30px; height:30px;margin-top:-2px; line-height:15px;font-weight: bold;">
+                    +
+                </div>
+                <input type="text" name="count-xyz" style="display:none" value="@Model.Quantity" />
+                <small class="text-secondary d-inline ml-4">@Model.Quantity sản phẩm có sẵn</small>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="nut-mua" id="buy-btn" data-id="@Model.ID">
+                        <button style="width:100%; height:49px; border:1px solid #ee4d2d; background:rgba(255,87,34,.15); color:#ee4d2d; font-size:14px">
+                            <i class="fas fa-cart-plus"></i> &nbsp Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6">
+
+                    @*<div class="nut-mua">
+                    <a href="thanh-toan" class="text-decoration-none text-light" data-id="<%= result.ID%>" id="add-one-p-t-c">
+                        <button style="width:100%; height:49px;border:0; background:-webkit-linear-gradient(top,#f59000,#fd6e1d);color:#fff; font-size:14px">
+                            Mua ngay
+                        </button>
+                    </a>
+                </div>*@
+
+                    @*<div class="nut-mua" data-id="<%= result.ID%>">
+                    <button style="width:100%; height:49px;border:0; background:-webkit-linear-gradient(top,#f59000,#fd6e1d);
+                color:#fff; font-size:14px" id="thanh-toan">
+                        Mua ngay
+                    </button>
+                </div>*@
+
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-3">
+            <div class="border mt-4">
+                <div class="text-success font-weight-bold text-center h6 py-2 mt-2">
+                   MUA SẮM ONLINE - TIỆN LỢI, NHANH CHÓNG
+                </div>
+                <small class="text-secondary border-bottom d-block pl-3 py-2 mt-2">
+                    <i class="fas fa-cogs fa-2x text-success pr-2"></i>
+                   Sản phẩm luông được cập nhập <b>mới nhất</b>
+                </small>
+                <small class="text-secondary border-bottom d-block pl-3 py-2 mt-2">
+                    <i class="fas fa-cogs fa-2x text-success pr-2"></i>
+                   Ưu đãi khách hàng thân thiết
+                </small>
+                <small class="text-secondary border-bottom d-block pl-3 py-2 mt-2">
+                    <i class="fas fa-cogs fa-2x text-success pr-2 "></i>
+                    Miễn phí vẫn chuyển <b>nội thành </b>
+                </small>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container-91 row chi-tiet-san-pham">
+    <div class="col-12">
+        @Html.Raw(Model.Description)
+        <div class="commment-fb-cus">
+            <div class="fb-comments" data-href="https://localhost:44376/@Model.ID" data-numposts="5" data-width="100%"></div>
+         </div>
+    </div>
+    @*<div class="col-4">
+        <div class="title-right">Thông tin chi tiết</div>
+        @Html.Raw(Model.Specification)
+
+    </div>*@
+</div>
+<div class="san-pham-cung-loai container-91">
+    <div class="title">Sản phẩm cùng loại</div>
+    <div class="taiche">
+        <div id="owl-wrap" class="owl-carousel owl-theme">
+            @foreach (var i in ViewBag.listOther)
+            {
+<div class="p-item" style="margin-right:10px">
+    <a href="~/@i.Slug">
+        <div class="p-img">
+            <img src="~/Public/images/products/@i.Image" alt="" class="beau">
+            @if (i.Installment == 1)
+            {
+
+            }
+        </div>
+        <div class="couple">
+            @if (i.Discount == 1)
+            {
+<img src="~/Public/images/online-giảm-sốc-1x.png" alt="" class="h-100 ">}
+        </div>
+        <div class="p-np">
+            @i.Name
+        </div>
+        <div class="p-price ">
+
+            @if (i.ProPrice == 0 || i.ProPrice == i.Price)
+            {
+<div class="price">
+    @String.Format("{0:0,0₫}", i.Price)
+</div>
+                    <div class="old-price float-left"></div> }
+                                    else
+                                    {
+                    <div class="price">
+                        @String.Format("{0:0,0₫}", i.ProPrice)
+                    </div>
+                                        <div class="old-price float-left">
+                                            @String.Format("{0:0,0₫}", i.Price)
+                                        </div> @*<div class="khongbietdattenlagi float-left">(@((Model.Price - Model.ProPrice) / Model.Price * 100)%)</div>*@}
+        </div>
+    </a>
+</div>            }
+
+
+
+
+        </div>
+    </div>
+</div>
+<script>
+    function Cong() {
+        const num = parseInt($('.etd').val());
+        if (num < 99) {
+            $('.etd').val(num + 1);
+        }
+    }
+    function Tru() {
+        const num = parseInt($('.etd').val());
+        if (num > 1) {
+            $('.etd').val(num - 1);
+        }
+    }
+
+    $('#buy-btn').click(function () {
+        var pid = $(this).data('id');
+        var qty = parseInt($('#qtyDpt').val());
+        var variantId = parseInt($('#selected-variant-id').val()) || 0;
+        $.ajax({
+            url: '/Cart/Add',
+            type: 'GET',
+            data: { pid: pid, qty: qty, variantId: variantId },
+            success: function (data) {
+                if (data.result == 1 || data.result == 2) {
+                    swal({ icon: "success", title: "Đã thêm sản phẩm vào giỏ hàng", timer: 2000 });
+                    // Cập nhật badge giỏ hàng ngay lập tức
+                    $('.gs-cart-badge').text(data.count);
+                }
+            }
+        });
+    });
+</script>
+
